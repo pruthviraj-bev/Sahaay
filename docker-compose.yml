@@ -2,7 +2,7 @@ services:
   sahaay:
     build: .
     ports:
-      - "8080:8080"
+      - "${SAHAAY_PORT:-8080}:8080"
     volumes:
       - sahaay-data:/data
     environment:

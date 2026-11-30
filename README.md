@@ -13,6 +13,16 @@ Expect `{"ok":true,"push":true,"db":true}`. The push field reports VAPID readine
 
 On the caregiver page, select **Use demo caregiver**, then **Sign in**. Open [the elder page](http://localhost:8080/elder/) in another tab and send a help message to see it arrive on the dashboard.
 
+If Docker cannot bind port `8080`, set `SAHAAY_PORT` and run Compose again. For example, in Windows Command Prompt:
+
+```cmd
+set "SAHAAY_PORT=18080"
+docker compose up --build -d
+curl.exe -fsS http://localhost:18080/health
+```
+
+Open the elder and caregiver pages on port `18080` when using this override.
+
 This configuration is for demo data on a trusted network. The Compose configuration enables pairing discovery, alert creation, receipt streaming, and reset for the demo. Put access controls in front of the service before exposing it to an untrusted network or using real information. Keep the generated VAPID file and alert links private.
 
 ## Pair an Android phone
