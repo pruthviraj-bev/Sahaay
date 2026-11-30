@@ -1,6 +1,7 @@
 const query = new URLSearchParams(location.search);
 const pair = document.querySelector("#pair");
 const form = document.querySelector("#pair-form");
+const demoCaregiver = document.querySelector("#demo-caregiver");
 const dashboard = document.querySelector("#dashboard");
 const signOut = document.querySelector("#sign-out");
 const accountActions = document.querySelector("#account-actions");
@@ -140,6 +141,9 @@ function showSignIn() {
   const returning = !dashboard.hidden;
   dashboard.hidden = accountActions.hidden = true;
   pair.hidden = false;
+  void api("/demo/pairings").then(([profile]) => {
+    demoCaregiver.hidden = !profile;
+  }).catch(() => { demoCaregiver.hidden = true; });
   if (returning) form.elements.caregiver_id.focus();
 }
 
@@ -237,6 +241,27 @@ async function refreshDashboard() {
     refreshing = false;
   }
 }
+
+demoCaregiver.addEventListener("click", async () => {
+  demoCaregiver.disabled = true;
+  try {
+    const [profile] = await api("/demo/pairings");
+    if (pair.hidden) return;
+    if (!profile) {
+      showStatus("requestFailed");
+      return;
+    }
+    form.elements.caregiver_id.value = profile.id;
+    form.elements.name.value = profile.name;
+    form.elements.pairing_code.value = profile.pairing_code;
+    form.querySelector('button[type="submit"]').focus();
+    showStatus("demoCaregiverFilled");
+  } catch {
+    showStatus("requestFailed");
+  } finally {
+    demoCaregiver.disabled = false;
+  }
+});
 
 form.addEventListener("submit", async event => {
   event.preventDefault();

@@ -82,6 +82,8 @@
     "assignedName": "निर्धारित नाम",
     "pairingCode": "पेयरिंग कोड",
     "signIn": "साइन इन करें",
+    "useDemoCaregiver": "डेमो देखभालकर्ता का उपयोग करें",
+    "demoCaregiverFilled": "डेमो विवरण भर दिए गए हैं। आगे बढ़ने के लिए साइन इन करें।",
     "signOut": "साइन आउट करें",
     "signedOut": "आपने साइन आउट कर लिया है।",
     "dashboardTitle": "देखभालकर्ता डैशबोर्ड",

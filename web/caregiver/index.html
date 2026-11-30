@@ -39,11 +39,12 @@
     <section id="pair" aria-labelledby="pair-title" hidden>
       <h1 id="pair-title" data-copy="pairTitle">Caregiver sign-in</h1>
       <p data-copy="pairHelp">Use the ID, assigned name, and pairing code you received from Sahaay.</p>
+      <button id="demo-caregiver" type="button" class="secondary" data-copy="useDemoCaregiver" hidden>Use demo caregiver</button>
       <form id="pair-form">
         <label><span data-copy="caregiverId">Caregiver ID</span> <input name="caregiver_id" required maxlength="80" autocomplete="username" autocapitalize="none"></label>
         <label><span data-copy="assignedName">Assigned name</span> <input name="name" required maxlength="120"></label>
         <label><span data-copy="pairingCode">Pairing code</span> <input name="pairing_code" type="password" required maxlength="128" autocomplete="off"></label>
-        <button data-copy="signIn">Sign in</button>
+        <button type="submit" data-copy="signIn">Sign in</button>
       </form>
     </section>
     <div id="dashboard" hidden>

@@ -11,6 +11,8 @@ curl -fsS http://localhost:8080/health
 
 Expect `{"ok":true,"push":true,"db":true}`. The push field reports VAPID readiness. Open [the caregiver page](http://localhost:8080/caregiver/) on the host. Compose keeps SQLite and VAPID in the same named volume. A restart retains keys, subscriptions, receipts, and pending deadlines. Run the server with one Uvicorn worker per volume.
 
+On the caregiver page, select **Use demo caregiver**, then **Sign in**. Open [the elder page](http://localhost:8080/elder/) in another tab and send a help message to see it arrive on the dashboard.
+
 This configuration is for demo data on a trusted network. The Compose configuration enables pairing discovery, alert creation, receipt streaming, and reset for the demo. Put access controls in front of the service before exposing it to an untrusted network or using real information. Keep the generated VAPID file and alert links private.
 
 ## Pair an Android phone

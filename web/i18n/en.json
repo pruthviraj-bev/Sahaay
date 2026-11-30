@@ -82,6 +82,8 @@
     "assignedName": "Assigned name",
     "pairingCode": "Pairing code",
     "signIn": "Sign in",
+    "useDemoCaregiver": "Use demo caregiver",
+    "demoCaregiverFilled": "Demo details filled in. Select Sign in to continue.",
     "signOut": "Sign out",
     "signedOut": "Signed out.",
     "dashboardTitle": "Caregiver dashboard",

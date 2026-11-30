@@ -46,6 +46,7 @@ section {
 }
 h1 { line-height: 1.12; margin-top: 0; font-size: clamp(1.65rem, 7vw, 2.45rem); }
 form label { display: block; font-weight: 650; margin-bottom: 1rem; }
+#demo-caregiver { margin-block: .45rem 1rem; }
 input, button, .button { font: inherit; border-radius: .65rem; }
 input {
   display: block;
